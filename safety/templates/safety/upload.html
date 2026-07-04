@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Helmet Detection</title>
+</head>
+<body>
+
+<h2>Upload Image</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        Upload
+    </button>
+</form>
+
+{% if processed_image_url %}
+    <h3>Processed Image</h3>
+
+    <img
+        src="{{ processed_image_url }}"
+        width="500"
+    >
+{% endif %}
+
+</body>
+</html>
